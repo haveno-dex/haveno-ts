@@ -2708,6 +2708,102 @@ export namespace ConfirmPaymentReceivedReply {
   }
 }
 
+export class RequestCancelTradeRequest extends jspb.Message {
+  getTradeId(): string;
+  setTradeId(value: string): RequestCancelTradeRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): RequestCancelTradeRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: RequestCancelTradeRequest): RequestCancelTradeRequest.AsObject;
+  static serializeBinaryToWriter(message: RequestCancelTradeRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): RequestCancelTradeRequest;
+  static deserializeBinaryFromReader(message: RequestCancelTradeRequest, reader: jspb.BinaryReader): RequestCancelTradeRequest;
+}
+
+export namespace RequestCancelTradeRequest {
+  export type AsObject = {
+    tradeId: string,
+  }
+}
+
+export class RequestCancelTradeReply extends jspb.Message {
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): RequestCancelTradeReply.AsObject;
+  static toObject(includeInstance: boolean, msg: RequestCancelTradeReply): RequestCancelTradeReply.AsObject;
+  static serializeBinaryToWriter(message: RequestCancelTradeReply, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): RequestCancelTradeReply;
+  static deserializeBinaryFromReader(message: RequestCancelTradeReply, reader: jspb.BinaryReader): RequestCancelTradeReply;
+}
+
+export namespace RequestCancelTradeReply {
+  export type AsObject = {
+  }
+}
+
+export class ConfirmCancelTradeRequest extends jspb.Message {
+  getTradeId(): string;
+  setTradeId(value: string): ConfirmCancelTradeRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ConfirmCancelTradeRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ConfirmCancelTradeRequest): ConfirmCancelTradeRequest.AsObject;
+  static serializeBinaryToWriter(message: ConfirmCancelTradeRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ConfirmCancelTradeRequest;
+  static deserializeBinaryFromReader(message: ConfirmCancelTradeRequest, reader: jspb.BinaryReader): ConfirmCancelTradeRequest;
+}
+
+export namespace ConfirmCancelTradeRequest {
+  export type AsObject = {
+    tradeId: string,
+  }
+}
+
+export class ConfirmCancelTradeReply extends jspb.Message {
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ConfirmCancelTradeReply.AsObject;
+  static toObject(includeInstance: boolean, msg: ConfirmCancelTradeReply): ConfirmCancelTradeReply.AsObject;
+  static serializeBinaryToWriter(message: ConfirmCancelTradeReply, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ConfirmCancelTradeReply;
+  static deserializeBinaryFromReader(message: ConfirmCancelTradeReply, reader: jspb.BinaryReader): ConfirmCancelTradeReply;
+}
+
+export namespace ConfirmCancelTradeReply {
+  export type AsObject = {
+  }
+}
+
+export class DeclineCancelTradeRequest extends jspb.Message {
+  getTradeId(): string;
+  setTradeId(value: string): DeclineCancelTradeRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): DeclineCancelTradeRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: DeclineCancelTradeRequest): DeclineCancelTradeRequest.AsObject;
+  static serializeBinaryToWriter(message: DeclineCancelTradeRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): DeclineCancelTradeRequest;
+  static deserializeBinaryFromReader(message: DeclineCancelTradeRequest, reader: jspb.BinaryReader): DeclineCancelTradeRequest;
+}
+
+export namespace DeclineCancelTradeRequest {
+  export type AsObject = {
+    tradeId: string,
+  }
+}
+
+export class DeclineCancelTradeReply extends jspb.Message {
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): DeclineCancelTradeReply.AsObject;
+  static toObject(includeInstance: boolean, msg: DeclineCancelTradeReply): DeclineCancelTradeReply.AsObject;
+  static serializeBinaryToWriter(message: DeclineCancelTradeReply, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): DeclineCancelTradeReply;
+  static deserializeBinaryFromReader(message: DeclineCancelTradeReply, reader: jspb.BinaryReader): DeclineCancelTradeReply;
+}
+
+export namespace DeclineCancelTradeReply {
+  export type AsObject = {
+  }
+}
+
 export class GetTradeRequest extends jspb.Message {
   getTradeId(): string;
   setTradeId(value: string): GetTradeRequest;
@@ -3080,6 +3176,18 @@ export class TradeInfo extends jspb.Message {
   getDeadlineTime(): number;
   setDeadlineTime(value: number): TradeInfo;
 
+  getBuyerCancelState(): string;
+  setBuyerCancelState(value: string): TradeInfo;
+
+  getSellerCancelState(): string;
+  setSellerCancelState(value: string): TradeInfo;
+
+  getIsCanceled(): boolean;
+  setIsCanceled(value: boolean): TradeInfo;
+
+  getIsCancelSigned(): boolean;
+  setIsCancelSigned(value: boolean): TradeInfo;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TradeInfo.AsObject;
   static toObject(includeInstance: boolean, msg: TradeInfo): TradeInfo.AsObject;
@@ -3134,6 +3242,10 @@ export namespace TradeInfo {
     startTime: number,
     maxDurationMs: number,
     deadlineTime: number,
+    buyerCancelState: string,
+    sellerCancelState: string,
+    isCanceled: boolean,
+    isCancelSigned: boolean,
   }
 }
 

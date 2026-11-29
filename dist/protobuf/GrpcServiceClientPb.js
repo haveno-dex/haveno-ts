@@ -889,6 +889,15 @@ class TradesClient {
         this.methodDescriptorConfirmPaymentReceived = new grpcWeb.MethodDescriptor('/io.haveno.protobuffer.Trades/ConfirmPaymentReceived', grpcWeb.MethodType.UNARY, grpc_pb.ConfirmPaymentReceivedRequest, grpc_pb.ConfirmPaymentReceivedReply, (request) => {
             return request.serializeBinary();
         }, grpc_pb.ConfirmPaymentReceivedReply.deserializeBinary);
+        this.methodDescriptorRequestCancelTrade = new grpcWeb.MethodDescriptor('/io.haveno.protobuffer.Trades/RequestCancelTrade', grpcWeb.MethodType.UNARY, grpc_pb.RequestCancelTradeRequest, grpc_pb.RequestCancelTradeReply, (request) => {
+            return request.serializeBinary();
+        }, grpc_pb.RequestCancelTradeReply.deserializeBinary);
+        this.methodDescriptorConfirmCancelTrade = new grpcWeb.MethodDescriptor('/io.haveno.protobuffer.Trades/ConfirmCancelTrade', grpcWeb.MethodType.UNARY, grpc_pb.ConfirmCancelTradeRequest, grpc_pb.ConfirmCancelTradeReply, (request) => {
+            return request.serializeBinary();
+        }, grpc_pb.ConfirmCancelTradeReply.deserializeBinary);
+        this.methodDescriptorDeclineCancelTrade = new grpcWeb.MethodDescriptor('/io.haveno.protobuffer.Trades/DeclineCancelTrade', grpcWeb.MethodType.UNARY, grpc_pb.DeclineCancelTradeRequest, grpc_pb.DeclineCancelTradeReply, (request) => {
+            return request.serializeBinary();
+        }, grpc_pb.DeclineCancelTradeReply.deserializeBinary);
         this.methodDescriptorCompleteTrade = new grpcWeb.MethodDescriptor('/io.haveno.protobuffer.Trades/CompleteTrade', grpcWeb.MethodType.UNARY, grpc_pb.CompleteTradeRequest, grpc_pb.CompleteTradeReply, (request) => {
             return request.serializeBinary();
         }, grpc_pb.CompleteTradeReply.deserializeBinary);
@@ -950,6 +959,30 @@ class TradesClient {
         }
         return this.client_.unaryCall(this.hostname_ +
             '/io.haveno.protobuffer.Trades/ConfirmPaymentReceived', request, metadata || {}, this.methodDescriptorConfirmPaymentReceived);
+    }
+    requestCancelTrade(request, metadata, callback) {
+        if (callback !== undefined) {
+            return this.client_.rpcCall(this.hostname_ +
+                '/io.haveno.protobuffer.Trades/RequestCancelTrade', request, metadata || {}, this.methodDescriptorRequestCancelTrade, callback);
+        }
+        return this.client_.unaryCall(this.hostname_ +
+            '/io.haveno.protobuffer.Trades/RequestCancelTrade', request, metadata || {}, this.methodDescriptorRequestCancelTrade);
+    }
+    confirmCancelTrade(request, metadata, callback) {
+        if (callback !== undefined) {
+            return this.client_.rpcCall(this.hostname_ +
+                '/io.haveno.protobuffer.Trades/ConfirmCancelTrade', request, metadata || {}, this.methodDescriptorConfirmCancelTrade, callback);
+        }
+        return this.client_.unaryCall(this.hostname_ +
+            '/io.haveno.protobuffer.Trades/ConfirmCancelTrade', request, metadata || {}, this.methodDescriptorConfirmCancelTrade);
+    }
+    declineCancelTrade(request, metadata, callback) {
+        if (callback !== undefined) {
+            return this.client_.rpcCall(this.hostname_ +
+                '/io.haveno.protobuffer.Trades/DeclineCancelTrade', request, metadata || {}, this.methodDescriptorDeclineCancelTrade, callback);
+        }
+        return this.client_.unaryCall(this.hostname_ +
+            '/io.haveno.protobuffer.Trades/DeclineCancelTrade', request, metadata || {}, this.methodDescriptorDeclineCancelTrade);
     }
     completeTrade(request, metadata, callback) {
         if (callback !== undefined) {

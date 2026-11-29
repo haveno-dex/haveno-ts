@@ -594,6 +594,25 @@ export default class HavenoClient {
      */
     confirmPaymentReceived(tradeId: string): Promise<void>;
     /**
+     * Ask the trade peer to cancel a trade, or agree to their request.
+     * The trade is canceled once the buyer confirms.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    requestCancelTrade(tradeId: string): Promise<void>;
+    /**
+     * Cancel a trade as the buyer after the seller asked or agreed to cancel it.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    confirmCancelTrade(tradeId: string): Promise<void>;
+    /**
+     * Decline the trade peer's request to cancel a trade.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    declineCancelTrade(tradeId: string): Promise<void>;
+    /**
      * Acknowledge that a trade has completed.
      *
      * @param {string} tradeId - the id of the trade

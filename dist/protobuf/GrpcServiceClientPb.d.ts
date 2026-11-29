@@ -407,6 +407,15 @@ export declare class TradesClient {
     methodDescriptorConfirmPaymentReceived: grpcWeb.MethodDescriptor<grpc_pb.ConfirmPaymentReceivedRequest, grpc_pb.ConfirmPaymentReceivedReply>;
     confirmPaymentReceived(request: grpc_pb.ConfirmPaymentReceivedRequest, metadata?: grpcWeb.Metadata | null): Promise<grpc_pb.ConfirmPaymentReceivedReply>;
     confirmPaymentReceived(request: grpc_pb.ConfirmPaymentReceivedRequest, metadata: grpcWeb.Metadata | null, callback: (err: grpcWeb.RpcError, response: grpc_pb.ConfirmPaymentReceivedReply) => void): grpcWeb.ClientReadableStream<grpc_pb.ConfirmPaymentReceivedReply>;
+    methodDescriptorRequestCancelTrade: grpcWeb.MethodDescriptor<grpc_pb.RequestCancelTradeRequest, grpc_pb.RequestCancelTradeReply>;
+    requestCancelTrade(request: grpc_pb.RequestCancelTradeRequest, metadata?: grpcWeb.Metadata | null): Promise<grpc_pb.RequestCancelTradeReply>;
+    requestCancelTrade(request: grpc_pb.RequestCancelTradeRequest, metadata: grpcWeb.Metadata | null, callback: (err: grpcWeb.RpcError, response: grpc_pb.RequestCancelTradeReply) => void): grpcWeb.ClientReadableStream<grpc_pb.RequestCancelTradeReply>;
+    methodDescriptorConfirmCancelTrade: grpcWeb.MethodDescriptor<grpc_pb.ConfirmCancelTradeRequest, grpc_pb.ConfirmCancelTradeReply>;
+    confirmCancelTrade(request: grpc_pb.ConfirmCancelTradeRequest, metadata?: grpcWeb.Metadata | null): Promise<grpc_pb.ConfirmCancelTradeReply>;
+    confirmCancelTrade(request: grpc_pb.ConfirmCancelTradeRequest, metadata: grpcWeb.Metadata | null, callback: (err: grpcWeb.RpcError, response: grpc_pb.ConfirmCancelTradeReply) => void): grpcWeb.ClientReadableStream<grpc_pb.ConfirmCancelTradeReply>;
+    methodDescriptorDeclineCancelTrade: grpcWeb.MethodDescriptor<grpc_pb.DeclineCancelTradeRequest, grpc_pb.DeclineCancelTradeReply>;
+    declineCancelTrade(request: grpc_pb.DeclineCancelTradeRequest, metadata?: grpcWeb.Metadata | null): Promise<grpc_pb.DeclineCancelTradeReply>;
+    declineCancelTrade(request: grpc_pb.DeclineCancelTradeRequest, metadata: grpcWeb.Metadata | null, callback: (err: grpcWeb.RpcError, response: grpc_pb.DeclineCancelTradeReply) => void): grpcWeb.ClientReadableStream<grpc_pb.DeclineCancelTradeReply>;
     methodDescriptorCompleteTrade: grpcWeb.MethodDescriptor<grpc_pb.CompleteTradeRequest, grpc_pb.CompleteTradeReply>;
     completeTrade(request: grpc_pb.CompleteTradeRequest, metadata?: grpcWeb.Metadata | null): Promise<grpc_pb.CompleteTradeReply>;
     completeTrade(request: grpc_pb.CompleteTradeRequest, metadata: grpcWeb.Metadata | null, callback: (err: grpcWeb.RpcError, response: grpc_pb.CompleteTradeReply) => void): grpcWeb.ClientReadableStream<grpc_pb.CompleteTradeReply>;

@@ -196,6 +196,11 @@ export class NetworkEnvelope extends jspb.Message {
   hasFileTransferPart(): boolean;
   clearFileTransferPart(): NetworkEnvelope;
 
+  getCancelTradeMessage(): CancelTradeMessage | undefined;
+  setCancelTradeMessage(value?: CancelTradeMessage): NetworkEnvelope;
+  hasCancelTradeMessage(): boolean;
+  clearCancelTradeMessage(): NetworkEnvelope;
+
   getMessageCase(): NetworkEnvelope.MessageCase;
 
   serializeBinary(): Uint8Array;
@@ -247,6 +252,7 @@ export namespace NetworkEnvelope {
     mediatedPayoutTxSignatureMessage?: MediatedPayoutTxSignatureMessage.AsObject,
     mediatedPayoutTxPublishedMessage?: MediatedPayoutTxPublishedMessage.AsObject,
     fileTransferPart?: FileTransferPart.AsObject,
+    cancelTradeMessage?: CancelTradeMessage.AsObject,
   }
 
   export enum MessageCase { 
@@ -289,6 +295,7 @@ export namespace NetworkEnvelope {
     MEDIATED_PAYOUT_TX_SIGNATURE_MESSAGE = 37,
     MEDIATED_PAYOUT_TX_PUBLISHED_MESSAGE = 38,
     FILE_TRANSFER_PART = 39,
+    CANCEL_TRADE_MESSAGE = 40,
   }
 }
 
@@ -1531,6 +1538,46 @@ export namespace PaymentReceivedMessage {
     sellerSignature: Uint8Array | string,
     payoutTxId: string,
     signerChainList: Array<SignedWitness.AsObject>,
+  }
+}
+
+export class CancelTradeMessage extends jspb.Message {
+  getTradeId(): string;
+  setTradeId(value: string): CancelTradeMessage;
+
+  getSenderNodeAddress(): NodeAddress | undefined;
+  setSenderNodeAddress(value?: NodeAddress): CancelTradeMessage;
+  hasSenderNodeAddress(): boolean;
+  clearSenderNodeAddress(): CancelTradeMessage;
+
+  getUid(): string;
+  setUid(value: string): CancelTradeMessage;
+
+  getDeclined(): boolean;
+  setDeclined(value: boolean): CancelTradeMessage;
+
+  getPayoutTxHex(): string;
+  setPayoutTxHex(value: string): CancelTradeMessage;
+
+  getUpdatedMultisigHex(): string;
+  setUpdatedMultisigHex(value: string): CancelTradeMessage;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): CancelTradeMessage.AsObject;
+  static toObject(includeInstance: boolean, msg: CancelTradeMessage): CancelTradeMessage.AsObject;
+  static serializeBinaryToWriter(message: CancelTradeMessage, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): CancelTradeMessage;
+  static deserializeBinaryFromReader(message: CancelTradeMessage, reader: jspb.BinaryReader): CancelTradeMessage;
+}
+
+export namespace CancelTradeMessage {
+  export type AsObject = {
+    tradeId: string,
+    senderNodeAddress?: NodeAddress.AsObject,
+    uid: string,
+    declined: boolean,
+    payoutTxHex: string,
+    updatedMultisigHex: string,
   }
 }
 
@@ -7067,6 +7114,9 @@ export class Trade extends jspb.Message {
   getPaymentReceivedDate(): number;
   setPaymentReceivedDate(value: number): Trade;
 
+  getTakerSignAgeVerified(): boolean;
+  setTakerSignAgeVerified(value: boolean): Trade;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Trade.AsObject;
   static toObject(includeInstance: boolean, msg: Trade): Trade.AsObject;
@@ -7112,6 +7162,7 @@ export namespace Trade {
     tradeStatisticsPublished: boolean,
     paymentSentDate: number,
     paymentReceivedDate: number,
+    takerSignAgeVerified: boolean,
   }
 
   export enum State { 
@@ -7376,6 +7427,11 @@ export class ProcessModel extends jspb.Message {
   getErrorOnPaymentReceivedMsg(): boolean;
   setErrorOnPaymentReceivedMsg(value: boolean): ProcessModel;
 
+  getProcessedCancelMessageUidsList(): Array<string>;
+  setProcessedCancelMessageUidsList(value: Array<string>): ProcessModel;
+  clearProcessedCancelMessageUidsList(): ProcessModel;
+  addProcessedCancelMessageUids(value: string, index?: number): ProcessModel;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ProcessModel.AsObject;
   static toObject(includeInstance: boolean, msg: ProcessModel): ProcessModel.AsObject;
@@ -7408,6 +7464,7 @@ export namespace ProcessModel {
     importMultisigHexScheduled: boolean,
     paymentSentPayoutTxStale: boolean,
     errorOnPaymentReceivedMsg: boolean,
+    processedCancelMessageUidsList: Array<string>,
   }
 }
 
@@ -7573,6 +7630,17 @@ export class TradePeer extends jspb.Message {
   getDisputeClosedMessageState(): string;
   setDisputeClosedMessageState(value: string): TradePeer;
 
+  getCancelState(): TradePeer.CancelState;
+  setCancelState(value: TradePeer.CancelState): TradePeer;
+
+  getCancelPayoutTxHex(): string;
+  setCancelPayoutTxHex(value: string): TradePeer;
+
+  getCancelTradeMessage(): CancelTradeMessage | undefined;
+  setCancelTradeMessage(value?: CancelTradeMessage): TradePeer;
+  hasCancelTradeMessage(): boolean;
+  clearCancelTradeMessage(): TradePeer;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TradePeer.AsObject;
   static toObject(includeInstance: boolean, msg: TradePeer): TradePeer.AsObject;
@@ -7626,6 +7694,15 @@ export namespace TradePeer {
     paymentReceivedMessageState: string,
     disputeOpenedMessageState: string,
     disputeClosedMessageState: string,
+    cancelState: TradePeer.CancelState,
+    cancelPayoutTxHex: string,
+    cancelTradeMessage?: CancelTradeMessage.AsObject,
+  }
+
+  export enum CancelState { 
+    UNDEFINED = 0,
+    REQUESTED = 1,
+    DECLINED = 2,
   }
 }
 
@@ -8031,6 +8108,9 @@ export class PreferencesPayload extends jspb.Message {
   getRepeatNotificationSoundSeconds(): number;
   setRepeatNotificationSoundSeconds(value: number): PreferencesPayload;
 
+  getAutoCompleteTrades(): boolean;
+  setAutoCompleteTrades(value: boolean): PreferencesPayload;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): PreferencesPayload.AsObject;
   static toObject(includeInstance: boolean, msg: PreferencesPayload): PreferencesPayload.AsObject;
@@ -8122,6 +8202,7 @@ export namespace PreferencesPayload {
     tacAcceptedVersion: number,
     useNativeXmrWallet: boolean,
     repeatNotificationSoundSeconds: number,
+    autoCompleteTrades: boolean,
   }
 }
 
