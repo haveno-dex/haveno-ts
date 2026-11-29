@@ -1332,6 +1332,46 @@ class HavenoClient {
         }
     }
     /**
+     * Ask the trade peer to cancel a trade, or agree to their request.
+     * The trade is canceled once the buyer confirms.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    async requestCancelTrade(tradeId) {
+        try {
+            await this._tradesClient.requestCancelTrade(new grpc_pb_1.RequestCancelTradeRequest().setTradeId(tradeId), { password: this._password });
+        }
+        catch (e) {
+            throw new HavenoError_1.default(e.message, e.code);
+        }
+    }
+    /**
+     * Cancel a trade as the buyer after the seller asked or agreed to cancel it.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    async confirmCancelTrade(tradeId) {
+        try {
+            await this._tradesClient.confirmCancelTrade(new grpc_pb_1.ConfirmCancelTradeRequest().setTradeId(tradeId), { password: this._password });
+        }
+        catch (e) {
+            throw new HavenoError_1.default(e.message, e.code);
+        }
+    }
+    /**
+     * Decline the trade peer's request to cancel a trade.
+     *
+     * @param {string} tradeId - the id of the trade
+     */
+    async declineCancelTrade(tradeId) {
+        try {
+            await this._tradesClient.declineCancelTrade(new grpc_pb_1.DeclineCancelTradeRequest().setTradeId(tradeId), { password: this._password });
+        }
+        catch (e) {
+            throw new HavenoError_1.default(e.message, e.code);
+        }
+    }
+    /**
      * Acknowledge that a trade has completed.
      *
      * @param {string} tradeId - the id of the trade
