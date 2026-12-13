@@ -1727,6 +1727,8 @@ test("Can post, deactivate, activate, edit, and remove an offer (Test, CI, sanit
   peerOffer = getOffer(await user2.getOffers(assetCode, direction), offer.getId());
   if (!peerOffer) throw new Error("Offer " + offer.getId() + " was not found in peer's offers after posted");
   testOffer(peerOffer, ctx, false);
+  const payloadHashBeforeEdit = peerOffer.getOfferPayloadHash();
+  expect(payloadHashBeforeEdit).toMatch(/^[0-9a-f]{64}$/);
 
   // edit offer
   ctx.extraInfo = "My edited extra info";
@@ -1755,6 +1757,15 @@ test("Can post, deactivate, activate, edit, and remove an offer (Test, CI, sanit
   expect(peerOffer.getExtraInfo()).toContain("My edited extra info");
   if (ctx.marketPriceMarginPct) assert.equal(peerOffer.getMarketPriceMarginPct(), ctx.marketPriceMarginPct);
   if (ctx.price) expect(parseFloat(peerOffer.getPrice())).toEqual(ctx.price);
+
+  // peer cannot take offer as listed before edit
+  expect(peerOffer.getOfferPayloadHash()).not.toEqual(payloadHashBeforeEdit);
+  try {
+    await user2.takeOffer(offer.getId(), paymentAccountId, undefined, undefined, payloadHashBeforeEdit);
+    throw new Error("Should have rejected taking offer as listed before edit");
+  } catch (err: any) {
+    if (err.message.indexOf("payload hash '" + payloadHashBeforeEdit + "' not found") < 0) throw err;
+  }
 
   // cancel offer
   await user1.removeOffer(offer.getId());
@@ -3637,7 +3648,7 @@ async function takeOffer(ctxP: Partial<TradeContext>): Promise<TradeInfo> {
   const takerBalancesBefore: XmrBalanceInfo = await ctx.taker.havenod!.getBalances();
   const startTime = Date.now();
   HavenoUtils.log(1, "Taking offer " + ctx.offerId);
-  const takerTrade = await ctx.taker.havenod!.takeOffer(ctx.offerId, ctx.takerPaymentAccountId!, ctx.tradeAmount, ctx.challenge);
+  const takerTrade = await ctx.taker.havenod!.takeOffer(ctx.offerId, ctx.takerPaymentAccountId!, ctx.tradeAmount, ctx.challenge, takerOffer.getOfferPayloadHash());
   HavenoUtils.log(1, "Done taking offer " + ctx.offerId + " in " + (Date.now() - startTime) + " ms");
 
   // maker is notified that offer is taken
