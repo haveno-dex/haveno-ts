@@ -2246,7 +2246,7 @@ test("Can trade with a custom payment method (Test, CI)", async () => {
   // cannot post offer above the trade limit of custom payment methods
   const ctx: Partial<TradeContext> = {maker: {havenod: user1}, taker: {havenod: user2}, direction: OfferDirection.SELL, assetCode: assetCode, makerPaymentAccountId: makerAccountId, takerPaymentAccountId: takerAccountId};
   try {
-    await makeOffer({...ctx, offerAmount: HavenoUtils.xmrToAtomicUnits(3.1)});
+    await makeOffer({...ctx, offerAmount: HavenoUtils.xmrToAtomicUnits(3.1), awaitFundsToMakeOffer: false});
     throw new Error("Should have rejected posting offer above trade limit");
   } catch (err: any) {
     if (err.message.indexOf("must be below maximum") < 0) throw err;
@@ -2256,8 +2256,12 @@ test("Can trade with a custom payment method (Test, CI)", async () => {
   const offer = await makeOffer(ctx);
   assert.equal(offer.getCustomPaymentMethodName(), "Orange Money");
 
-  // peer cannot take offer with an account for another custom payment method
+  // peer sees the named offer but cannot take it with an account for another custom payment method
   await wait(TestConfig.trade.maxTimePeerNoticeMs);
+  const peerOffer = getOffer(await user2.getOffers(assetCode, OfferDirection.SELL), offer.getId());
+  if (!peerOffer) throw new Error("Offer " + offer.getId() + " was not found in peer's offers after posted");
+  testOffer(peerOffer, ctx, false);
+  assert.equal(peerOffer.getCustomPaymentMethodName(), "Orange Money");
   try {
     await user2.takeOffer(offer.getId(), otherAccountId);
     throw new Error("Should have rejected taking offer with an account for another custom payment method");
