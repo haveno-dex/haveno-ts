@@ -19,7 +19,7 @@ const balances = await alice.getBalances();
 const paymentAccounts = await alice.getPaymentAccounts();
 const myOffers = await alice.getMyOffers("ETH");
 const offers = await alice.getOffers("ETH", "BUY");
-const trade = await alice.takeOffer(offers[0].getId(), paymentAccounts[0].getId());
+const trade = await alice.takeOffer(offers[0].getId(), offers[0].getOfferPayloadHash(), paymentAccounts[0].getId());
 
 // disconnect client
 await alice.disconnect();

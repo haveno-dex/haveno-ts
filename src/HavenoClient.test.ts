@@ -1761,10 +1761,18 @@ test("Can post, deactivate, activate, edit, and remove an offer (Test, CI, sanit
   // peer cannot take offer as listed before edit
   expect(peerOffer.getOfferPayloadHash()).not.toEqual(payloadHashBeforeEdit);
   try {
-    await user2.takeOffer(offer.getId(), paymentAccountId, undefined, undefined, payloadHashBeforeEdit);
+    await user2.takeOffer(offer.getId(), payloadHashBeforeEdit, paymentAccountId);
     throw new Error("Should have rejected taking offer as listed before edit");
   } catch (err: any) {
     if (err.message.indexOf("payload hash '" + payloadHashBeforeEdit + "' not found") < 0) throw err;
+  }
+
+  // peer cannot take offer without payload hash
+  try {
+    await user2.takeOffer(offer.getId(), "", paymentAccountId);
+    throw new Error("Should have rejected taking offer without payload hash");
+  } catch (err: any) {
+    if (err.message.indexOf("offer payload hash is required") < 0) throw err;
   }
 
   // cancel offer
@@ -1871,7 +1879,7 @@ test("Can require takers to have signed payment accounts (Test, CI)", async () =
   testOffer(peerOffer, ctx, false);
   const takerAccountId = (await createPaymentAccount(user2, assetCode, "zelle")).getId();
   try {
-    await user2.takeOffer(offer.getId(), takerAccountId);
+    await user2.takeOffer(offer.getId(), peerOffer.getOfferPayloadHash(), takerAccountId);
     throw new Error("Should have rejected taking offer without a signed payment account");
   } catch (err: any) {
     if (err.message.indexOf("requires a signed payment account") < 0) throw err;
@@ -2274,7 +2282,7 @@ test("Can trade with a custom payment method (Test, CI)", async () => {
   testOffer(peerOffer, ctx, false);
   assert.equal(peerOffer.getCustomPaymentMethodName(), "Orange Money");
   try {
-    await user2.takeOffer(offer.getId(), otherAccountId);
+    await user2.takeOffer(offer.getId(), peerOffer.getOfferPayloadHash(), otherAccountId);
     throw new Error("Should have rejected taking offer with an account for another custom payment method");
   } catch (err: any) {
     if (err.message.indexOf("offer with payment account") < 0) throw err;
@@ -2622,12 +2630,13 @@ test("Cannot make or take offer with insufficient funds (Test, CI, sanity check)
     }
 
     // user3 sees offer
-    if (!getOffer(await user3.getOffers(offer.getCounterCurrencyCode()), offer.getId())) throw new Error("Offer " + offer.getId() + " was not found in user3's offers");
+    const peerOffer = getOffer(await user3.getOffers(offer.getCounterCurrencyCode()), offer.getId());
+    if (!peerOffer) throw new Error("Offer " + offer.getId() + " was not found in user3's offers");
 
     // user3 cannot take offer with insufficient funds
     paymentAccount = await createPaymentAccount(user3, offer.getCounterCurrencyCode(), offer.getPaymentMethodId());
     try {
-      await user3.takeOffer(offer.getId(), paymentAccount.getId());
+      await user3.takeOffer(offer.getId(), peerOffer.getOfferPayloadHash(), paymentAccount.getId());
       throw new Error("Should have failed taking offer with insufficient funds")
     } catch (err: any) {
       const errTyped = err as HavenoError;
@@ -2732,6 +2741,8 @@ test("Can handle unexpected errors during trade initialization (Test)", async ()
 
     // wait for offer to be seen
     await wait(TestConfig.trade.walletSyncPeriodMs * 2);
+    let peerOffer = getOffer(await traders[1].getOffers(offer.getCounterCurrencyCode()), offer.getId());
+    if (!peerOffer) throw new Error("Offer " + offer.getId() + " was not found in trader 1's offers");
 
     // trader 1 spends trade funds after initializing trade
     let paymentAccount = await createPaymentAccount(traders[1], TestConfig.trade.assetCode!, TestConfig.trade.paymentMethodId!);
@@ -2750,7 +2761,7 @@ test("Can handle unexpected errors during trade initialization (Test)", async ()
     // trader 1 tries to take offer
     try {
       HavenoUtils.log(1, "Trader 1 taking offer " + offer.getId());
-      await traders[1].takeOffer(offer.getId(), paymentAccount.getId());
+      await traders[1].takeOffer(offer.getId(), peerOffer.getOfferPayloadHash(), paymentAccount.getId());
       throw new Error("Should have failed taking offer because taker trade funds spent")
     } catch (err: any) {
       if (err.message.includes("Should have failed")) throw new Error("Unexpected error: " + err.message);
@@ -2767,6 +2778,8 @@ test("Can handle unexpected errors during trade initialization (Test)", async ()
       offer = await traders[0].getMyOffer(offer.getId());
       assert.equal(offer.getState(), "AVAILABLE");
     }
+    peerOffer = getOffer(await traders[2].getOffers(offer.getCounterCurrencyCode()), offer.getId());
+    if (!peerOffer) throw new Error("Offer " + offer.getId() + " was not found in trader 2's offers");
 
     // trader 0 spends trade funds after trader 2 takes offer
     wait(spendDelay).then(async function() {
@@ -2785,7 +2798,7 @@ test("Can handle unexpected errors during trade initialization (Test)", async ()
     paymentAccount = await createPaymentAccount(traders[2], TestConfig.trade.assetCode!, TestConfig.trade.paymentMethodId!);
     try {
       HavenoUtils.log(1, "Trader 2 taking offer")
-      await traders[2].takeOffer(offer.getId(), paymentAccount.getId());
+      await traders[2].takeOffer(offer.getId(), peerOffer.getOfferPayloadHash(), paymentAccount.getId());
       throw new Error("Should have failed taking offer because maker trade funds spent")
     } catch (err: any) {
 
@@ -3648,7 +3661,7 @@ async function takeOffer(ctxP: Partial<TradeContext>): Promise<TradeInfo> {
   const takerBalancesBefore: XmrBalanceInfo = await ctx.taker.havenod!.getBalances();
   const startTime = Date.now();
   HavenoUtils.log(1, "Taking offer " + ctx.offerId);
-  const takerTrade = await ctx.taker.havenod!.takeOffer(ctx.offerId, ctx.takerPaymentAccountId!, ctx.tradeAmount, ctx.challenge, takerOffer.getOfferPayloadHash());
+  const takerTrade = await ctx.taker.havenod!.takeOffer(ctx.offerId, takerOffer.getOfferPayloadHash(), ctx.takerPaymentAccountId!, ctx.tradeAmount, ctx.challenge);
   HavenoUtils.log(1, "Done taking offer " + ctx.offerId + " in " + (Date.now() - startTime) + " ms");
 
   // maker is notified that offer is taken
