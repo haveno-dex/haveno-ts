@@ -1264,24 +1264,24 @@ export default class HavenoClient {
    * Take an offer.
    * 
    * @param {string} offerId - id of the offer to take
+   * @param {string} offerPayloadHash - payload hash of the offer as listed, to take it only if not edited since
    * @param {string} paymentAccountId - id of the payment account
    * @param {bigint|undefined} amount - amount the taker chooses to buy or sell within the offer range (default is max offer amount)
    * @param {string|undefined} challenge - the challenge to use for the private offer
-   * @param {string|undefined} offerPayloadHash - payload hash of the offer as listed, to take it only if not edited since
    * @return {TradeInfo} the initialized trade
    */
   async takeOffer(offerId: string,
+                  offerPayloadHash: string,
                   paymentAccountId: string,
                   amount?: bigint,
-                  challenge?: string,
-                  offerPayloadHash?: string): Promise<TradeInfo> {
+                  challenge?: string): Promise<TradeInfo> {
     try {
       const request = new TakeOfferRequest()
           .setOfferId(offerId)
+          .setOfferPayloadHash(offerPayloadHash)
           .setPaymentAccountId(paymentAccountId);
       if (amount) request.setAmount(amount.toString());
       if (challenge) request.setChallenge(challenge);
-      if (offerPayloadHash) request.setOfferPayloadHash(offerPayloadHash);
       const resp = await this._tradesClient.takeOffer(request, {password: this._password});
       if (resp.getTrade()) return resp.getTrade()!;
       throw new HavenoError(resp.getFailureReason()?.getDescription()!, resp.getFailureReason()?.getAvailabilityResult());
