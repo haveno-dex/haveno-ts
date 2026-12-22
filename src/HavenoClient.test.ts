@@ -5192,6 +5192,8 @@ function testCryptoPaymentAccountsEqual(acct1: PaymentAccount, acct2: PaymentAcc
 function testOffer(offer: OfferInfo, ctxP?: Partial<TradeContext>, isMyOffer?: boolean) {
   let ctx = TradeContext.init(ctxP);
   expect(offer.getId().length).toBeGreaterThan(0);
+  if (isMyOffer && !isCrypto(offer.getCounterCurrencyCode())) expect(offer.getAccountAgeWitnessDate()).toBeGreaterThan(0); // maker knows its own account age witness
+  expect(["UNSIGNED", "ARBITRATOR", "PEER_INITIAL", "PEER_SIGNER", "BANNED"].includes(offer.getAccountSignState())).toEqual(offer.getAccountAgeWitnessDate() > 0); // sign state is set with the witness date
   if (ctxP) {
     expect(offer.getIsPrivateOffer()).toEqual(ctx?.isPrivateOffer ? true : false); // TODO: update tests for security deposit
     expect(offer.getRequireSignedTaker()).toEqual(ctx.requireSignedTaker ? true : false);
