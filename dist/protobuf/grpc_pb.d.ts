@@ -1931,6 +1931,18 @@ export class OfferInfo extends jspb.Message {
   getRequireSignedTaker(): boolean;
   setRequireSignedTaker(value: boolean): OfferInfo;
 
+  getCustomPaymentMethodName(): string;
+  setCustomPaymentMethodName(value: string): OfferInfo;
+
+  getOfferPayloadHash(): string;
+  setOfferPayloadHash(value: string): OfferInfo;
+
+  getAccountAgeWitnessDate(): number;
+  setAccountAgeWitnessDate(value: number): OfferInfo;
+
+  getAccountSignState(): string;
+  setAccountSignState(value: string): OfferInfo;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): OfferInfo.AsObject;
   static toObject(includeInstance: boolean, msg: OfferInfo): OfferInfo.AsObject;
@@ -1979,6 +1991,10 @@ export namespace OfferInfo {
     acceptedCountriesString: string,
     city: string,
     requireSignedTaker: boolean,
+    customPaymentMethodName: string,
+    offerPayloadHash: string,
+    accountAgeWitnessDate: number,
+    accountSignState: string,
   }
 }
 
@@ -2601,6 +2617,9 @@ export class TakeOfferRequest extends jspb.Message {
   getChallenge(): string;
   setChallenge(value: string): TakeOfferRequest;
 
+  getOfferPayloadHash(): string;
+  setOfferPayloadHash(value: string): TakeOfferRequest;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TakeOfferRequest.AsObject;
   static toObject(includeInstance: boolean, msg: TakeOfferRequest): TakeOfferRequest.AsObject;
@@ -2615,6 +2634,7 @@ export namespace TakeOfferRequest {
     paymentAccountId: string,
     amount: string,
     challenge: string,
+    offerPayloadHash: string,
   }
 }
 
@@ -3126,6 +3146,9 @@ export class TradeInfo extends jspb.Message {
   getIsDepositsFinalized(): boolean;
   setIsDepositsFinalized(value: boolean): TradeInfo;
 
+  getHasValidDepositAmounts(): boolean;
+  setHasValidDepositAmounts(value: boolean): TradeInfo;
+
   getIsPaymentSent(): boolean;
   setIsPaymentSent(value: boolean): TradeInfo;
 
@@ -3226,6 +3249,7 @@ export namespace TradeInfo {
     isDepositsConfirmed: boolean,
     isDepositsUnlocked: boolean,
     isDepositsFinalized: boolean,
+    hasValidDepositAmounts: boolean,
     isPaymentSent: boolean,
     isPaymentReceived: boolean,
     isPayoutPublished: boolean,
@@ -4047,6 +4071,9 @@ export class XmrBalanceInfo extends jspb.Message {
   getReservedTradeBalance(): string;
   setReservedTradeBalance(value: string): XmrBalanceInfo;
 
+  getUnscheduledBalance(): string;
+  setUnscheduledBalance(value: string): XmrBalanceInfo;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): XmrBalanceInfo.AsObject;
   static toObject(includeInstance: boolean, msg: XmrBalanceInfo): XmrBalanceInfo.AsObject;
@@ -4062,6 +4089,7 @@ export namespace XmrBalanceInfo {
     pendingBalance: string,
     reservedOfferBalance: string,
     reservedTradeBalance: string,
+    unscheduledBalance: string,
   }
 }
 

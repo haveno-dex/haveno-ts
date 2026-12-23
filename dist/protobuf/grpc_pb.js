@@ -17450,7 +17450,11 @@ extraInfo: jspb.Message.getFieldWithDefault(msg, 34, ""),
 acceptedCountryCodesList: (f = jspb.Message.getRepeatedField(msg, 35)) == null ? undefined : f,
 acceptedCountriesString: jspb.Message.getFieldWithDefault(msg, 36, ""),
 city: jspb.Message.getFieldWithDefault(msg, 37, ""),
-requireSignedTaker: jspb.Message.getBooleanFieldWithDefault(msg, 38, false)
+requireSignedTaker: jspb.Message.getBooleanFieldWithDefault(msg, 38, false),
+customPaymentMethodName: jspb.Message.getFieldWithDefault(msg, 39, ""),
+offerPayloadHash: jspb.Message.getFieldWithDefault(msg, 40, ""),
+accountAgeWitnessDate: jspb.Message.getFieldWithDefault(msg, 41, 0),
+accountSignState: jspb.Message.getFieldWithDefault(msg, 42, "")
   };
 
   if (includeInstance) {
@@ -17638,6 +17642,22 @@ proto.io.haveno.protobuffer.OfferInfo.deserializeBinaryFromReader = function(msg
     case 38:
       var value = /** @type {boolean} */ (reader.readBool());
       msg.setRequireSignedTaker(value);
+      break;
+    case 39:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCustomPaymentMethodName(value);
+      break;
+    case 40:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setOfferPayloadHash(value);
+      break;
+    case 41:
+      var value = /** @type {number} */ (reader.readUint64());
+      msg.setAccountAgeWitnessDate(value);
+      break;
+    case 42:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setAccountSignState(value);
       break;
     default:
       reader.skipField();
@@ -17931,6 +17951,34 @@ proto.io.haveno.protobuffer.OfferInfo.serializeBinaryToWriter = function(message
   if (f) {
     writer.writeBool(
       38,
+      f
+    );
+  }
+  f = message.getCustomPaymentMethodName();
+  if (f.length > 0) {
+    writer.writeString(
+      39,
+      f
+    );
+  }
+  f = message.getOfferPayloadHash();
+  if (f.length > 0) {
+    writer.writeString(
+      40,
+      f
+    );
+  }
+  f = message.getAccountAgeWitnessDate();
+  if (f !== 0) {
+    writer.writeUint64(
+      41,
+      f
+    );
+  }
+  f = message.getAccountSignState();
+  if (f.length > 0) {
+    writer.writeString(
+      42,
       f
     );
   }
@@ -18637,6 +18685,78 @@ proto.io.haveno.protobuffer.OfferInfo.prototype.getRequireSignedTaker = function
  */
 proto.io.haveno.protobuffer.OfferInfo.prototype.setRequireSignedTaker = function(value) {
   return jspb.Message.setProto3BooleanField(this, 38, value);
+};
+
+
+/**
+ * optional string custom_payment_method_name = 39;
+ * @return {string}
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.getCustomPaymentMethodName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 39, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.io.haveno.protobuffer.OfferInfo} returns this
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.setCustomPaymentMethodName = function(value) {
+  return jspb.Message.setProto3StringField(this, 39, value);
+};
+
+
+/**
+ * optional string offer_payload_hash = 40;
+ * @return {string}
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.getOfferPayloadHash = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 40, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.io.haveno.protobuffer.OfferInfo} returns this
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.setOfferPayloadHash = function(value) {
+  return jspb.Message.setProto3StringField(this, 40, value);
+};
+
+
+/**
+ * optional uint64 account_age_witness_date = 41;
+ * @return {number}
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.getAccountAgeWitnessDate = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 41, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.io.haveno.protobuffer.OfferInfo} returns this
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.setAccountAgeWitnessDate = function(value) {
+  return jspb.Message.setProto3IntField(this, 41, value);
+};
+
+
+/**
+ * optional string account_sign_state = 42;
+ * @return {string}
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.getAccountSignState = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 42, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.io.haveno.protobuffer.OfferInfo} returns this
+ */
+proto.io.haveno.protobuffer.OfferInfo.prototype.setAccountSignState = function(value) {
+  return jspb.Message.setProto3StringField(this, 42, value);
 };
 
 
@@ -23222,7 +23342,8 @@ proto.io.haveno.protobuffer.TakeOfferRequest.toObject = function(includeInstance
 offerId: jspb.Message.getFieldWithDefault(msg, 1, ""),
 paymentAccountId: jspb.Message.getFieldWithDefault(msg, 2, ""),
 amount: jspb.Message.getFieldWithDefault(msg, 3, "0"),
-challenge: jspb.Message.getFieldWithDefault(msg, 4, "")
+challenge: jspb.Message.getFieldWithDefault(msg, 4, ""),
+offerPayloadHash: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -23274,6 +23395,10 @@ proto.io.haveno.protobuffer.TakeOfferRequest.deserializeBinaryFromReader = funct
     case 4:
       var value = /** @type {string} */ (reader.readString());
       msg.setChallenge(value);
+      break;
+    case 5:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setOfferPayloadHash(value);
       break;
     default:
       reader.skipField();
@@ -23329,6 +23454,13 @@ proto.io.haveno.protobuffer.TakeOfferRequest.serializeBinaryToWriter = function(
   if (f.length > 0) {
     writer.writeString(
       4,
+      f
+    );
+  }
+  f = message.getOfferPayloadHash();
+  if (f.length > 0) {
+    writer.writeString(
+      5,
       f
     );
   }
@@ -23404,6 +23536,24 @@ proto.io.haveno.protobuffer.TakeOfferRequest.prototype.getChallenge = function()
  */
 proto.io.haveno.protobuffer.TakeOfferRequest.prototype.setChallenge = function(value) {
   return jspb.Message.setProto3StringField(this, 4, value);
+};
+
+
+/**
+ * optional string offer_payload_hash = 5;
+ * @return {string}
+ */
+proto.io.haveno.protobuffer.TakeOfferRequest.prototype.getOfferPayloadHash = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 5, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.io.haveno.protobuffer.TakeOfferRequest} returns this
+ */
+proto.io.haveno.protobuffer.TakeOfferRequest.prototype.setOfferPayloadHash = function(value) {
+  return jspb.Message.setProto3StringField(this, 5, value);
 };
 
 
@@ -26495,6 +26645,7 @@ isDepositsPublished: jspb.Message.getBooleanFieldWithDefault(msg, 25, false),
 isDepositsConfirmed: jspb.Message.getBooleanFieldWithDefault(msg, 26, false),
 isDepositsUnlocked: jspb.Message.getBooleanFieldWithDefault(msg, 27, false),
 isDepositsFinalized: jspb.Message.getBooleanFieldWithDefault(msg, 43, false),
+hasValidDepositAmounts: jspb.Message.getBooleanFieldWithDefault(msg, 49, false),
 isPaymentSent: jspb.Message.getBooleanFieldWithDefault(msg, 28, false),
 isPaymentReceived: jspb.Message.getBooleanFieldWithDefault(msg, 29, false),
 isPayoutPublished: jspb.Message.getBooleanFieldWithDefault(msg, 30, false),
@@ -26663,6 +26814,10 @@ proto.io.haveno.protobuffer.TradeInfo.deserializeBinaryFromReader = function(msg
     case 43:
       var value = /** @type {boolean} */ (reader.readBool());
       msg.setIsDepositsFinalized(value);
+      break;
+    case 49:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setHasValidDepositAmounts(value);
       break;
     case 28:
       var value = /** @type {boolean} */ (reader.readBool());
@@ -26968,6 +27123,13 @@ proto.io.haveno.protobuffer.TradeInfo.serializeBinaryToWriter = function(message
   if (f) {
     writer.writeBool(
       43,
+      f
+    );
+  }
+  f = message.getHasValidDepositAmounts();
+  if (f) {
+    writer.writeBool(
+      49,
       f
     );
   }
@@ -27635,6 +27797,24 @@ proto.io.haveno.protobuffer.TradeInfo.prototype.getIsDepositsFinalized = functio
  */
 proto.io.haveno.protobuffer.TradeInfo.prototype.setIsDepositsFinalized = function(value) {
   return jspb.Message.setProto3BooleanField(this, 43, value);
+};
+
+
+/**
+ * optional bool has_valid_deposit_amounts = 49;
+ * @return {boolean}
+ */
+proto.io.haveno.protobuffer.TradeInfo.prototype.getHasValidDepositAmounts = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 49, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.io.haveno.protobuffer.TradeInfo} returns this
+ */
+proto.io.haveno.protobuffer.TradeInfo.prototype.setHasValidDepositAmounts = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 49, value);
 };
 
 
@@ -33914,7 +34094,8 @@ balance: jspb.Message.getFieldWithDefault(msg, 1, "0"),
 availableBalance: jspb.Message.getFieldWithDefault(msg, 2, "0"),
 pendingBalance: jspb.Message.getFieldWithDefault(msg, 3, "0"),
 reservedOfferBalance: jspb.Message.getFieldWithDefault(msg, 4, "0"),
-reservedTradeBalance: jspb.Message.getFieldWithDefault(msg, 5, "0")
+reservedTradeBalance: jspb.Message.getFieldWithDefault(msg, 5, "0"),
+unscheduledBalance: jspb.Message.getFieldWithDefault(msg, 6, "0")
   };
 
   if (includeInstance) {
@@ -33970,6 +34151,10 @@ proto.io.haveno.protobuffer.XmrBalanceInfo.deserializeBinaryFromReader = functio
     case 5:
       var value = /** @type {string} */ (reader.readUint64String());
       msg.setReservedTradeBalance(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readUint64String());
+      msg.setUnscheduledBalance(value);
       break;
     default:
       reader.skipField();
@@ -34032,6 +34217,13 @@ proto.io.haveno.protobuffer.XmrBalanceInfo.serializeBinaryToWriter = function(me
   if (parseInt(f, 10) !== 0) {
     writer.writeUint64String(
       5,
+      f
+    );
+  }
+  f = message.getUnscheduledBalance();
+  if (parseInt(f, 10) !== 0) {
+    writer.writeUint64String(
+      6,
       f
     );
   }
@@ -34125,6 +34317,24 @@ proto.io.haveno.protobuffer.XmrBalanceInfo.prototype.getReservedTradeBalance = f
  */
 proto.io.haveno.protobuffer.XmrBalanceInfo.prototype.setReservedTradeBalance = function(value) {
   return jspb.Message.setProto3StringIntField(this, 5, value);
+};
+
+
+/**
+ * optional uint64 unscheduled_balance = 6;
+ * @return {string}
+ */
+proto.io.haveno.protobuffer.XmrBalanceInfo.prototype.getUnscheduledBalance = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, "0"));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.io.haveno.protobuffer.XmrBalanceInfo} returns this
+ */
+proto.io.haveno.protobuffer.XmrBalanceInfo.prototype.setUnscheduledBalance = function(value) {
+  return jspb.Message.setProto3StringIntField(this, 6, value);
 };
 
 
