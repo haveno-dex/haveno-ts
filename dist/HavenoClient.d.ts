@@ -555,12 +555,13 @@ export default class HavenoClient {
      * Take an offer.
      *
      * @param {string} offerId - id of the offer to take
+     * @param {string} offerPayloadHash - payload hash of the offer as listed, to take it only if not edited since
      * @param {string} paymentAccountId - id of the payment account
      * @param {bigint|undefined} amount - amount the taker chooses to buy or sell within the offer range (default is max offer amount)
      * @param {string|undefined} challenge - the challenge to use for the private offer
      * @return {TradeInfo} the initialized trade
      */
-    takeOffer(offerId: string, paymentAccountId: string, amount?: bigint, challenge?: string): Promise<TradeInfo>;
+    takeOffer(offerId: string, offerPayloadHash: string, paymentAccountId: string, amount?: bigint, challenge?: string): Promise<TradeInfo>;
     /**
      * Get a trade by id.
      *

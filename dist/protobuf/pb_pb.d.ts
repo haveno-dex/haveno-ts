@@ -6,6 +6,11 @@ export class NetworkEnvelope extends jspb.Message {
   getMessageVersion(): string;
   setMessageVersion(value: string): NetworkEnvelope;
 
+  getOnionAddressProof(): OnionAddressProof | undefined;
+  setOnionAddressProof(value?: OnionAddressProof): NetworkEnvelope;
+  hasOnionAddressProof(): boolean;
+  clearOnionAddressProof(): NetworkEnvelope;
+
   getPreliminaryGetDataRequest(): PreliminaryGetDataRequest | undefined;
   setPreliminaryGetDataRequest(value?: PreliminaryGetDataRequest): NetworkEnvelope;
   hasPreliminaryGetDataRequest(): boolean;
@@ -214,6 +219,7 @@ export class NetworkEnvelope extends jspb.Message {
 export namespace NetworkEnvelope {
   export type AsObject = {
     messageVersion: string,
+    onionAddressProof?: OnionAddressProof.AsObject,
     preliminaryGetDataRequest?: PreliminaryGetDataRequest.AsObject,
     getDataResponse?: GetDataResponse.AsObject,
     getUpdatedDataRequest?: GetUpdatedDataRequest.AsObject,
@@ -296,6 +302,36 @@ export namespace NetworkEnvelope {
     MEDIATED_PAYOUT_TX_PUBLISHED_MESSAGE = 38,
     FILE_TRANSFER_PART = 39,
     CANCEL_TRADE_MESSAGE = 40,
+  }
+}
+
+export class OnionAddressProof extends jspb.Message {
+  getTimestamp(): number;
+  setTimestamp(value: number): OnionAddressProof;
+
+  getNonce(): Uint8Array | string;
+  getNonce_asU8(): Uint8Array;
+  getNonce_asB64(): string;
+  setNonce(value: Uint8Array | string): OnionAddressProof;
+
+  getSignature(): Uint8Array | string;
+  getSignature_asU8(): Uint8Array;
+  getSignature_asB64(): string;
+  setSignature(value: Uint8Array | string): OnionAddressProof;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): OnionAddressProof.AsObject;
+  static toObject(includeInstance: boolean, msg: OnionAddressProof): OnionAddressProof.AsObject;
+  static serializeBinaryToWriter(message: OnionAddressProof, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): OnionAddressProof;
+  static deserializeBinaryFromReader(message: OnionAddressProof, reader: jspb.BinaryReader): OnionAddressProof;
+}
+
+export namespace OnionAddressProof {
+  export type AsObject = {
+    timestamp: number,
+    nonce: Uint8Array | string,
+    signature: Uint8Array | string,
   }
 }
 
@@ -3790,6 +3826,11 @@ export class PaymentAccountPayload extends jspb.Message {
   hasPaypayAccountPayload(): boolean;
   clearPaypayAccountPayload(): PaymentAccountPayload;
 
+  getCustomPaymentMethodAccountPayload(): CustomPaymentMethodAccountPayload | undefined;
+  setCustomPaymentMethodAccountPayload(value?: CustomPaymentMethodAccountPayload): PaymentAccountPayload;
+  hasCustomPaymentMethodAccountPayload(): boolean;
+  clearCustomPaymentMethodAccountPayload(): PaymentAccountPayload;
+
   getMessageCase(): PaymentAccountPayload.MessageCase;
 
   serializeBinary(): Uint8Array;
@@ -3856,6 +3897,7 @@ export namespace PaymentAccountPayload {
     duitnowAccountPayload?: DuitNowAccountPayload.AsObject,
     mbWayAccountPayload?: MbWayAccountPayload.AsObject,
     paypayAccountPayload?: PayPayAccountPayload.AsObject,
+    customPaymentMethodAccountPayload?: CustomPaymentMethodAccountPayload.AsObject,
   }
 
   export enum MessageCase { 
@@ -3910,6 +3952,7 @@ export namespace PaymentAccountPayload {
     DUITNOW_ACCOUNT_PAYLOAD = 52,
     MB_WAY_ACCOUNT_PAYLOAD = 53,
     PAYPAY_ACCOUNT_PAYLOAD = 54,
+    CUSTOM_PAYMENT_METHOD_ACCOUNT_PAYLOAD = 55,
   }
 }
 
@@ -6163,6 +6206,28 @@ export namespace KaspiAccountPayload {
   export type AsObject = {
     holderName: string,
     accountNr: string,
+  }
+}
+
+export class CustomPaymentMethodAccountPayload extends jspb.Message {
+  getPaymentMethodName(): string;
+  setPaymentMethodName(value: string): CustomPaymentMethodAccountPayload;
+
+  getAccountData(): string;
+  setAccountData(value: string): CustomPaymentMethodAccountPayload;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): CustomPaymentMethodAccountPayload.AsObject;
+  static toObject(includeInstance: boolean, msg: CustomPaymentMethodAccountPayload): CustomPaymentMethodAccountPayload.AsObject;
+  static serializeBinaryToWriter(message: CustomPaymentMethodAccountPayload, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): CustomPaymentMethodAccountPayload;
+  static deserializeBinaryFromReader(message: CustomPaymentMethodAccountPayload, reader: jspb.BinaryReader): CustomPaymentMethodAccountPayload;
+}
+
+export namespace CustomPaymentMethodAccountPayload {
+  export type AsObject = {
+    paymentMethodName: string,
+    accountData: string,
   }
 }
 
@@ -8843,6 +8908,7 @@ export namespace PaymentAccountForm {
     YOOMONEY = 78,
     UKRAINE_CARD = 79,
     KASPI = 80,
+    CUSTOM = 81,
   }
 }
 
@@ -8999,6 +9065,8 @@ export namespace PaymentAccountFormField {
     VIRTUAL_PAYMENT_ADDRESS = 60,
     CLABE = 61,
     ACCEPTED_BANKS = 62,
+    PAYMENT_METHOD_NAME = 63,
+    ACCOUNT_DATA = 64,
   }
 
   export enum Component { 

@@ -1238,15 +1238,17 @@ class HavenoClient {
      * Take an offer.
      *
      * @param {string} offerId - id of the offer to take
+     * @param {string} offerPayloadHash - payload hash of the offer as listed, to take it only if not edited since
      * @param {string} paymentAccountId - id of the payment account
      * @param {bigint|undefined} amount - amount the taker chooses to buy or sell within the offer range (default is max offer amount)
      * @param {string|undefined} challenge - the challenge to use for the private offer
      * @return {TradeInfo} the initialized trade
      */
-    async takeOffer(offerId, paymentAccountId, amount, challenge) {
+    async takeOffer(offerId, offerPayloadHash, paymentAccountId, amount, challenge) {
         try {
             const request = new grpc_pb_1.TakeOfferRequest()
                 .setOfferId(offerId)
+                .setOfferPayloadHash(offerPayloadHash)
                 .setPaymentAccountId(paymentAccountId);
             if (amount)
                 request.setAmount(amount.toString());
