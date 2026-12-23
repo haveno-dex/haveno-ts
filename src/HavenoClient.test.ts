@@ -1201,6 +1201,7 @@ test("Can get balances (Test, CI, sanity check)", async () => {
   expect(BigInt(balances.getPendingBalance())).toBeGreaterThanOrEqual(0);
   expect(BigInt(balances.getReservedOfferBalance())).toBeGreaterThanOrEqual(0);
   expect(BigInt(balances.getReservedTradeBalance())).toBeGreaterThanOrEqual(0);
+  expect(BigInt(balances.getUnscheduledBalance())).toBeGreaterThanOrEqual(0);
 });
 
 test("Can send and receive push notifications (Test, CI, sanity check)", async () => {
@@ -1918,6 +1919,9 @@ test("Can schedule offers with locked funds (Test, CI)", async () => {
     await fundOutputs([user3Wallet], outputAmt, 2, false);
     await wait(TestConfig.trade.walletSyncPeriodMs); // wait for user3 to sync with wallet
 
+    // locked funds are unscheduled
+    expect(BigInt((await user3.getBalances()).getUnscheduledBalance())).toEqual(outputAmt * 2n);
+
     // schedule offer
     const assetCode = "BCH";
     const direction = OfferDirection.BUY;
@@ -1933,6 +1937,15 @@ test("Can schedule offers with locked funds (Test, CI)", async () => {
     expect(BigInt((await user3.getBalances()).getPendingBalance())).toEqual(outputAmt * 2n);
     expect(BigInt((await user3.getBalances()).getReservedOfferBalance())).toEqual(0n);
 
+    // cannot schedule another offer with locked funds which are scheduled
+    expect(BigInt((await user3.getBalances()).getUnscheduledBalance())).toEqual(0n);
+    try {
+      await makeOffer({maker: {havenod: user3}, assetCode: assetCode, direction: direction, awaitFundsToMakeOffer: false});
+      throw new Error("Should have failed making offer with scheduled funds");
+    } catch (err: any) {
+      if (!err.message.includes("Not enough funds")) throw err;
+    }
+
     // peer does not see offer because it's scheduled
     await wait(TestConfig.trade.maxTimePeerNoticeMs);
     if (getOffer(await user1.getOffers(assetCode, direction), offer.getId())) throw new Error("Offer " + offer.getId() + " was found in peer's offers before posted");
@@ -1944,6 +1957,9 @@ test("Can schedule offers with locked funds (Test, CI)", async () => {
     // balances unchanged
     expect(BigInt((await user3.getBalances()).getPendingBalance())).toEqual(outputAmt * 2n);
     expect(BigInt((await user3.getBalances()).getReservedOfferBalance())).toEqual(0n);
+
+    // locked funds are unscheduled
+    expect(BigInt((await user3.getBalances()).getUnscheduledBalance())).toEqual(outputAmt * 2n);
 
     // schedule offer
     offer = await makeOffer({maker: {havenod: user3}, assetCode: assetCode, direction: direction, awaitFundsToMakeOffer: false, reserveExactAmount: true});
