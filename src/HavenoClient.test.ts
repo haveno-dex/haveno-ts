@@ -2057,6 +2057,17 @@ test("Cannot make or take offer outside of limits (Test, CI, sanity check)", asy
   const account = await createPaymentAccount(user1, assetCode, paymentMethodId);
   const diff = 10000000000n;
 
+  // test trade limits of the payment account
+  expect(await user1.getTradeLimit(account.getId(), assetCode, OfferDirection.BUY)).toEqual(TestConfig.maxBuyAmountWithChargeback);
+  expect(await user1.getTradeLimit(account.getId(), assetCode, OfferDirection.SELL)).toEqual(TestConfig.maxSellAmountWithChargeback);
+  expect(await user1.getTradeLimit(account.getId(), assetCode, OfferDirection.SELL, true)).toEqual(TestConfig.maxAmountNoDeposit);
+  try {
+    await user1.getTradeLimit(account.getId(), "BTC", OfferDirection.BUY);
+    throw new Error("Should have rejected getting trade limit of unsupported currency");
+  } catch (err: any) {
+    if (err.message.indexOf("does not support trade currency") < 0) throw err;
+  }
+
   // test posting buy offer above limit
   try {
     await executeTrade({
