@@ -21,7 +21,7 @@ import HavenoUtils from "./utils/HavenoUtils";
 import TaskLooper from "./utils/TaskLooper";
 import type * as grpcWeb from "grpc-web";
 import { GetTradeStatisticsClient, GetVersionClient, AccountClient, XmrConnectionsClient, DisputesClient, DisputeAgentsClient, NotificationsClient, WalletsClient, PriceClient, OffersClient, PaymentAccountsClient, TradesClient, ShutdownServerClient, XmrNodeClient } from './protobuf/GrpcServiceClientPb';
-import { GetTradeStatisticsRequest, GetVersionRequest, IsAppInitializedRequest, RegisterDisputeAgentRequest, UnregisterDisputeAgentRequest, MarketPriceRequest, MarketPricesRequest, MarketPriceInfo, MarketDepthRequest, MarketDepthInfo, GetWalletHeightRequest, GetWalletHeightReply, GetBalancesRequest, XmrBalanceInfo, GetMyOfferRequest, GetOffersRequest, OfferInfo, GetPaymentMethodsRequest, GetPaymentAccountFormRequest, CreatePaymentAccountRequest, ValidateFormFieldRequest, GetPaymentAccountsRequest, CreateCryptoCurrencyPaymentAccountRequest, DeletePaymentAccountRequest, PostOfferRequest, EditOfferRequest, DeactivateOfferRequest, ActivateOfferRequest, CancelOfferRequest, TakeOfferRequest, TradeInfo, GetTradeRequest, GetTradesRequest, GetXmrSeedRequest, GetXmrPrimaryAddressRequest, GetXmrNewSubaddressRequest, ConfirmPaymentSentRequest, ConfirmPaymentReceivedRequest, RequestCancelTradeRequest, ConfirmCancelTradeRequest, DeclineCancelTradeRequest, CompleteTradeRequest, XmrTx, GetXmrTxsRequest, XmrDestination, CreateXmrTxRequest, CreateXmrSweepTxsRequest, RelayXmrTxsRequest, CreateAccountRequest, CreateAccountFromSeedRequest, AccountExistsRequest, DeleteAccountRequest, OpenAccountRequest, IsAccountOpenRequest, CloseAccountRequest, ChangePasswordRequest, BackupAccountRequest, BackupAccountReply, RestoreAccountRequest, RestoreXmrWalletFromSeedRequest, StopRequest, NotificationMessage, RegisterNotificationListenerRequest, SendNotificationRequest, UrlConnection, AddConnectionRequest, RemoveConnectionRequest, GetConnectionRequest, GetConnectionsRequest, SetConnectionRequest, CheckConnectionRequest, GetBestConnectionRequest, SetAutoSwitchRequest, GetAutoSwitchRequest, GetDisputeRequest, GetDisputesRequest, OpenDisputeRequest, ResolveDisputeRequest, SendDisputeChatMessageRequest, SendChatMessageRequest, GetChatMessagesRequest, StartXmrNodeRequest, StopXmrNodeRequest, IsXmrNodeOnlineRequest, GetXmrNodeSettingsRequest } from "./protobuf/grpc_pb";
+import { GetTradeStatisticsRequest, GetVersionRequest, IsAppInitializedRequest, RegisterDisputeAgentRequest, UnregisterDisputeAgentRequest, MarketPriceRequest, MarketPricesRequest, MarketPriceInfo, MarketDepthRequest, MarketDepthInfo, GetWalletHeightRequest, GetWalletHeightReply, GetBalancesRequest, XmrBalanceInfo, GetMyOfferRequest, GetOffersRequest, OfferInfo, GetPaymentMethodsRequest, GetPaymentAccountFormRequest, CreatePaymentAccountRequest, ValidateFormFieldRequest, GetPaymentAccountsRequest, CreateCryptoCurrencyPaymentAccountRequest, DeletePaymentAccountRequest, GetTradeLimitRequest, PostOfferRequest, EditOfferRequest, DeactivateOfferRequest, ActivateOfferRequest, CancelOfferRequest, TakeOfferRequest, TradeInfo, GetTradeRequest, GetTradesRequest, GetXmrSeedRequest, GetXmrPrimaryAddressRequest, GetXmrNewSubaddressRequest, ConfirmPaymentSentRequest, ConfirmPaymentReceivedRequest, RequestCancelTradeRequest, ConfirmCancelTradeRequest, DeclineCancelTradeRequest, CompleteTradeRequest, XmrTx, GetXmrTxsRequest, XmrDestination, CreateXmrTxRequest, CreateXmrSweepTxsRequest, RelayXmrTxsRequest, CreateAccountRequest, CreateAccountFromSeedRequest, AccountExistsRequest, DeleteAccountRequest, OpenAccountRequest, IsAccountOpenRequest, CloseAccountRequest, ChangePasswordRequest, BackupAccountRequest, BackupAccountReply, RestoreAccountRequest, RestoreXmrWalletFromSeedRequest, StopRequest, NotificationMessage, RegisterNotificationListenerRequest, SendNotificationRequest, UrlConnection, AddConnectionRequest, RemoveConnectionRequest, GetConnectionRequest, GetConnectionsRequest, SetConnectionRequest, CheckConnectionRequest, GetBestConnectionRequest, SetAutoSwitchRequest, GetAutoSwitchRequest, GetDisputeRequest, GetDisputesRequest, OpenDisputeRequest, ResolveDisputeRequest, SendDisputeChatMessageRequest, SendChatMessageRequest, GetChatMessagesRequest, StartXmrNodeRequest, StopXmrNodeRequest, IsXmrNodeOnlineRequest, GetXmrNodeSettingsRequest } from "./protobuf/grpc_pb";
 import { TradeStatistics3, OfferDirection, PaymentMethod, PaymentAccountForm, PaymentAccountFormField, PaymentAccount, PaymentAccountPayload, Attachment, DisputeResult, Dispute, ChatMessage, XmrNodeSettings } from "./protobuf/pb_pb";
 
 
@@ -1090,6 +1090,28 @@ export default class HavenoClient {
   async deletePaymentAccount(paymentAccountId: string): Promise<void> {
     try {
       await this._paymentAccountsClient.deletePaymentAccount(new DeletePaymentAccountRequest().setPaymentAccountId(paymentAccountId), {password: this._password});
+    } catch (e: any) {
+      throw new HavenoError(e.message, e.code);
+    }
+  }
+  
+  /**
+   * Get the most XMR a payment account can buy or sell in one trade.
+   * 
+   * @param {string} paymentAccountId - the id of the payment account
+   * @param {string} assetCode - asset code to trade for XMR
+   * @param {OfferDirection} direction - whether the account's owner buys or sells XMR (the opposite of an offer's direction when taking it)
+   * @param {boolean} buyerAsTakerWithoutDeposit - get the limit of an offer without a buyer deposit (default false)
+   * @return {bigint} the trade limit in atomic units
+   */
+  async getTradeLimit(paymentAccountId: string, assetCode: string, direction: OfferDirection, buyerAsTakerWithoutDeposit?: boolean): Promise<bigint> {
+    try {
+      const request = new GetTradeLimitRequest()
+          .setPaymentAccountId(paymentAccountId)
+          .setCurrencyCode(assetCode)
+          .setDirection(direction === OfferDirection.BUY ? "buy" : direction === OfferDirection.SELL ? "sell" : "")
+          .setBuyerAsTakerWithoutDeposit(buyerAsTakerWithoutDeposit === true);
+      return BigInt((await this._paymentAccountsClient.getTradeLimit(request, {password: this._password})).getTradeLimit());
     } catch (e: any) {
       throw new HavenoError(e.message, e.code);
     }
